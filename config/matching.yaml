@@ -1,0 +1,41 @@
+# ReconX Phase 1 default configuration
+
+inputs:
+  sample:
+    path: "data/raw/1. Bank Reconciliation Sample.xlsx"
+    currency: "USD"
+    cashbook_sheet: "Company Cashbook"
+    bank_sheet: "Bank Statement"
+  laramee:
+    path: "data/raw/laramee26openBankTransactionData.xlsx"
+    currency: "GBP"
+    sheet_index: 0
+    expected_rows: 6567
+    expected_min_date: "2015-07-27"
+    expected_max_date: "2022-07-25"
+
+matching:
+  date_window_days: 3
+  fuzzy_window_days: 10
+  fuzzy_threshold: 80
+  group_window_days: 7
+  max_group_size: 3
+
+synthetic:
+  tuning_seed: 42
+  evaluation_seed: 123
+  error_rates:
+    date_shift: 0.15
+    description_change: 0.20
+    missing_entry: 0.03
+    extra_entry: 0.02
+    duplicate_entry: 0.01
+    amount_difference: 0.02
+    split_payment: 0.03
+  max_date_shift_days: 5
+  max_split_parts: 3
+
+output:
+  reports_dir: "reports"
+  synthetic_dir: "data/synthetic"
+  processed_dir: "data/processed"
